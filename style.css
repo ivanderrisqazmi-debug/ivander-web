@@ -1,0 +1,701 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #0a0a0a; /* Hitam pekat */
+    color: #ffffff;
+}
+
+/* Navigasi */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #0a0a0a;
+}
+
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ff0000; /* Logo Merah */
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ff0000;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 8%;
+    min-height: 80vh;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero-text h3 {
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.hero-text h3 span {
+    color: #ff0000;
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    margin: 10px 0;
+    color: #fff;
+}
+
+.hero-text h4 {
+    font-size: 1.5rem;
+    color: #ff0000;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* Button Layout */
+.btn-box {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-1 {
+    background: #ff0000;
+    color: #fff;
+    border: 2px solid #ff0000;
+}
+
+.btn-1:hover {
+    background: transparent;
+    color: #ff0000;
+}
+
+.btn-2 {
+    border: 2px solid #ff0000;
+    color: #ff0000;
+}
+
+.btn-2:hover {
+    background: #ff0000;
+    color: #fff;
+}
+
+/* Image Profile dengan Glow */
+.hero-img img {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #ff0000;
+    box-shadow: 0 0 50px #ff0000; /* Efek menyala */
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #000;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.hero-img img:hover {
+    box-shadow: 0 0 80px #ff0000; /* Efek makin terang saat kursor di atas foto */
+    transform: scale(1.02);
+}
+
+/* --- PERBAIKAN GAMBAR HOME (BIAR SMOOTH) --- */
+.hero-img img {
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+    border: 5px solid #1f1f1f; /* Awalnya tidak terlalu menyala */
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2); /* Cahaya redup di awal */
+    transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1); /* Transisi jauh lebih halus */
+    cursor: pointer;
+}
+
+.hero-img img:hover {
+    border-color: #ff0000;
+    box-shadow: 0 0 60px #ff0000; /* Baru menyala terang saat hover */
+    transform: scale(1.03); /* Sedikit membesar agar terasa smooth */
+}
+
+/* --- PERBAIKAN TOMBOL DOWNLOAD CV (BIAR HITAM DULU) --- */
+/* Tombol 1 (Download CV)[cite: 3] */
+.btn-1 {
+    background: #0a0a0a; /* Hitam di awal sesuai permintaanmu[cite: 3] */
+    color: #ff0000;      /* Tulisan merah[cite: 3] */
+    border: 2px solid #ff0000;
+    transition: 0.4s ease;
+}
+
+.btn-1:hover {
+    background: #ff0000;  /* Nyala merah saat disentuh[cite: 3] */
+    color: #ffffff;       /* Tulisan jadi putih[cite: 3] */
+    box-shadow: 0 0 25px #ff0000;
+    transform: scale(1.05);
+}
+
+/* Tombol 2 (Contact Me)[cite: 3] */
+.btn-2 {
+    background: #0a0a0a;
+    color: #ff0000;
+    border: 2px solid #ff0000;
+    transition: 0.4s ease;
+}
+
+.btn-2:hover {
+    background: #ff0000;
+    color: #ffffff;
+    box-shadow: 0 0 25px #ff0000;
+    transform: scale(1.05);
+}
+
+.hero-img img {
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    object-fit: cover; 
+    
+    /* UBAH BAGIAN INI */
+    /* Kita geser koordinatnya: 50% (horizontal) dan 25% (vertical) */
+    /* Angka 25% ini akan mendorong gambar ke bawah supaya wajahmu kelihatan */
+    object-position: 50% 25%; 
+    
+    border: 5px solid #1f1f1f;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+    transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.hero-img img:hover {
+    border-color: #ff0000;
+    box-shadow: 0 0 60px #ff0000;
+    transform: scale(1.03);
+}
+.hero-img img {
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    object-fit: cover; 
+    
+    /* UBAH KE ANGKA INI */
+    /* Kita pakai 45% untuk vertical agar wajahmu terangkat ke tengah lingkaran */
+    object-position: 50% 45%; 
+    
+    border: 5px solid #1f1f1f;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+    transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.hero-img img:hover {
+    border-color: #ff0000;
+    box-shadow: 0 0 60px #ff0000;
+    transform: scale(1.03);
+}
+
+
+
+/* --- Halaman About --- */
+.about {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    padding: 80px 10%;
+    min-height: 85vh;
+}
+
+.about-img img {
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 20px; /* Sudut agak kotak tumpul sesuai gambar */
+    border: 4px solid #ff0000;
+    box-shadow: 0 0 30px #ff0000; /* Cahaya merah di sekitar kotak */
+}
+
+.about-text h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.about-text h2 span {
+    color: #ff0000;
+}
+
+.about-text p {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Tech Stack Style (Badge Merah di bawah teks) */
+.tech-stack {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 10px;
+}
+
+.tech-stack span {
+    border: 1px solid #ff0000;
+    color: #ff0000;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Button Explore */
+.btn-about {
+    display: inline-block;
+    background: #ff0000;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-about:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
+
+/* Styling awal gambar di About Me */
+.about-img img {
+    width: 420px;
+    height: 420px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 20px; /* Bentuk kotak tumpul sesuai referensi image_956877.jpg */
+    border: 5px solid #ff0000;
+    box-shadow: 0 0 40px #ff0000;
+    transition: 0.5s ease; /* Biar animasinya halus, nggak kaku */
+    cursor: pointer;
+}
+
+/* Efek yang kamu minta diterapkan ke gambar */
+.about-img img:hover {
+    background: #cc0000;   /* Sesuai permintaanmu */
+    transform: scale(1.05); /* Membesar 5% sesuai permintaanmu */
+    box-shadow: 0 0 70px #ff0000; /* Cahaya merah makin terang saat di-hover */
+    filter: brightness(1.1);    /* Tambahan dikit biar fotonya lebih 'nyala' */
+}
+
+/* Style Dasar Tombol (Hitam di awal agar konsisten) */
+.btn-about, .btn {
+    display: inline-block;
+    padding: 13px 30px;
+    background: #0a0a0a;
+    color: #ff0000;
+    border: 2px solid #ff0000;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* Transisi sangat halus */
+    cursor: pointer;
+}
+
+/* EFEK MENYALA SAAT HOVER (LEBIH TERANG) */
+.btn-about:hover, .btn:hover {
+    background: #ff0000;
+    color: #ffffff;
+    transform: scale(1.08) translateY(-3px); /* Sedikit membesar dan naik */
+    box-shadow: 0 0 25px #ff0000, 0 0 50px #ff0000; /* Double glow agar lebih neon */
+}
+
+
+
+
+/* --- Halaman Services --- */
+.services {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.heading {
+    font-size: 3.5rem;
+    margin-bottom: 50px;
+}
+
+.heading span {
+    color: #ff0000;
+}
+
+.services-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.services-box {
+    flex: 1 1 300px;
+    background: #121212;
+    padding: 40px 30px;
+    border-radius: 20px;
+    border: 2px solid #1f1f1f;
+    transition: 0.5s ease;
+    cursor: pointer;
+}
+
+/* Icon Style */
+.services-box i {
+    font-size: 4rem;
+    color: #ff0000;
+    margin-bottom: 20px;
+}
+
+.services-box h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.services-box p {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* KEADAAN AWAL TOMBOL (Hanya Hitam dengan Bingkai Merah) */
+.services-box .btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #0a0a0a; /* Hitam pekat */
+    color: #ff0000;      /* Tulisan merah */
+    border: 2px solid #ff0000; /* Bingkai merah */
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.4s ease; /* Transisi halus */
+}
+
+/* EFEK SAAT KARTU (BOX) DI-HOVER */
+.services-box:hover {
+    border-color: #ff0000;
+    transform: scale(1.05); /* Membesar sedikit[cite: 3] */
+    box-shadow: 0 0 40px #ff0000; /* Box menyala merah[cite: 3] */
+}
+
+/* EFEK SAAT TOMBOL DI-HOVER (Baru Jadi Merah Terang Nyala)[cite: 3] */
+.services-box .btn:hover {
+    background: #ff0000; /* Jadi merah terang[cite: 3] */
+    color: #ffffff;      /* Tulisan jadi putih[cite: 3] */
+    box-shadow: 0 0 25px #ff0000; /* Glow tombol merah[cite: 3] */
+    transform: scale(1.1); /* Tombol membesar dikit saat dipencet/sentuh[cite: 3] */
+}
+/* Container Utama untuk Navigasi */
+.nav-wrapper {
+    position: relative;
+    width: 100%;
+    margin-top: 40px; /* Menaikkan posisi ke atas sedikit */
+    margin-bottom: 10px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Panah tetap di tengah */
+}
+
+/* Ikon Home di Pojok Kiri Bawah */
+.btn-home-icon {
+    position: absolute;
+    left: 10%;
+    font-size: 1.5rem;
+    color: #ff0000;
+    text-decoration: none;
+    transition: 0.4s ease;
+}
+
+.btn-home-icon:hover {
+    color: #fff;
+    filter: drop-shadow(0 0 15px #ff0000);
+    transform: scale(1.2);
+}
+
+/* Tombol Panah (Previous & Next) di Tengah */
+.btn-container {
+    display: flex;
+    gap: 30px;
+}
+
+.btn-nav-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    background: #0a0a0a;
+    color: #ff0000;
+    border: 2px solid #ff0000;
+    border-radius: 50%; /* Bentuk lingkaran untuk ikon */
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-nav-icon:hover {
+    background: #ff0000;
+    color: #ffffff;
+    transform: scale(1.1) translateY(-3px);
+    box-shadow: 0 0 30px #ff0000; /* Neon glow merah */
+}
+
+/* Footer tetap di bawah */
+footer {
+    padding: 20px;
+    text-align: center;
+}
+
+
+
+
+/* --- Halaman Portfolio --- */
+.portfolio {
+    background: #0a0a0a;
+    padding: 80px 10%;
+}
+
+.portfolio h2 {
+    margin-bottom: 50px;
+    text-align: center;
+    font-size: 3.5rem;
+}
+
+.portfolio-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.portfolio-box {
+    position: relative;
+    border-radius: 20px;
+    border: 2px solid #1f1f1f;
+    overflow: hidden; 
+    display: flex;
+    height: 300px; /* Tinggi kotak portofolio[cite: 3] */
+    transition: 0.5s ease;
+}
+
+.portfolio-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Biar gambar proporsional memenuhi kotak[cite: 3] */
+    transition: 0.5s ease;
+}
+
+.portfolio-box:hover img {
+    transform: scale(1.1); /* Efek zoom tipis saat di-hover[cite: 3] */
+}
+
+/* Layer Slide Up Merah[cite: 3] */
+.portfolio-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(transparent, #ff0000); /* Gradasi merah sesuai referensi[cite: 3] */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 0 30px;
+    transform: translateY(100%); /* Sembunyi di bawah dulu[cite: 3] */
+    transition: 0.5s ease;
+}
+
+/* Efek Muncul saat di-hover[cite: 3] */
+.portfolio-box:hover .portfolio-layer {
+    transform: translateY(0);
+}
+
+.portfolio-box:hover {
+    box-shadow: 0 0 30px #ff0000; /* Cahaya merah di sekeliling kotak[cite: 3] */
+    border-color: #ff0000;
+}
+
+.portfolio-layer h4 {
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.portfolio-layer p {
+    font-size: 0.9rem;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.portfolio-layer a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background: #fff;
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+.portfolio-layer a i {
+    font-size: 1.2rem;
+    color: #0a0a0a;
+}
+
+
+/* --- Halaman Contact --- */
+.contact {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.contact h2 {
+    margin-bottom: 40px;
+    font-size: 3.5rem;
+}
+
+.contact form {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact form .input-box {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.contact form .input-box input,
+.contact form textarea {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    color: #fff;
+    background: #121212; /* Warna input gelap */
+    border-radius: 8px;
+    margin: 10px 0;
+    border: 2px solid #1f1f1f;
+    transition: 0.3s;
+}
+
+/* Biar input bercahaya saat diklik */
+.contact form .input-box input:focus,
+.contact form textarea:focus {
+    border-color: #ff0000;
+    box-shadow: 0 0 15px #ff0000;
+    outline: none;
+}
+
+.contact form .input-box input {
+    width: 48%; /* Input nama & email sejajar */
+}
+
+.contact form textarea {
+    resize: none; /* Biar ukurannya nggak bisa ditarik manual */
+}
+
+/* Tombol Kirim */
+.contact form .btn {
+    margin-top: 20px;
+    padding: 15px 40px;
+    background: #ff0000;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact form .btn:hover {
+    background: #cc0000;
+    box-shadow: 0 0 20px #ff0000;
+    transform: scale(1.05);
+}
+
+/* Ikon Media Sosial */
+.social-media {
+    margin-top: 30px;
+}
+
+.social-media a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background: transparent;
+    border: 2px solid #ff0000;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    color: #ff0000;
+    margin: 0 10px;
+    transition: 0.4s ease;
+    text-decoration: none;
+}
+
+.social-media a:hover {
+    background: #ff0000;
+    color: #fff;
+    box-shadow: 0 0 20px #ff0000;
+}
+
